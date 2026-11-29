@@ -706,6 +706,7 @@ body.mats footer { display: none; }
 .kbd { display: inline-block; border: 1px solid #c9d2e0; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; font-size: 12px; font-family: ui-monospace, Menlo, monospace; background: #fff; }
 #m-app li, #m-app p { overflow-wrap: anywhere; min-width: 0; }
 @media (max-width: 600px) { #m-app h3 { font-size: 28px; overflow-wrap: anywhere; } }
+#m-app li, #m-app p, #m-otdel li, #m-otdel p { overflow-wrap: anywhere; min-width: 0; }
 .tm-pr { margin-top: 4px; border: var(--rule); border-radius: 5px; background: #fff; }
 .tm-pr summary { cursor: pointer; list-style: none; padding: 12px 14px; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 15px; color: var(--blue); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .tm-pr summary::-webkit-details-marker { display: none; }
@@ -999,7 +1000,7 @@ body.mats footer { display: none; }
   <div class="goods">
     <aside class="goods-left">
       <div id="g-list-head">
-        <h1 class="g-title"><span>Всё</span><span>полезное<sup>(16)</sup></span></h1>
+        <h1 class="g-title"><span>Всё</span><span>полезное<sup>(17)</sup></span></h1>
         <p class="g-sub">Бесплатные материалы для тех, кто делает сайты, ботов и сервисы с ИИ.</p>
       </div>
       <div id="g-detail-head" hidden>
@@ -1030,6 +1031,7 @@ body.mats footer { display: none; }
         <a class="good" href="#m-team"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><circle cx="10" cy="11" r="2.2"/><path d="M7 16c.8-1.6 1.8-2.2 3-2.2s2.2.6 3 2.2M15 10h3M15 13h3M10 2v3h4V2"/></svg></span><span class="gt"><b>Команда и навыки</b><span>Плагины для 7 сотрудников и как подобрать свои под нишу</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         <a class="good" href="#m-server"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg></span><span class="gt"><b>Claude Code на сервере</b><span>Работает 24/7 без вашего ноутбука, управление с телефона</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         <a class="good" href="#m-app"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/><path d="M12 7.2l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/></svg></span><span class="gt"><b>Своё приложение</b><span>Аналог платного сервиса на iPhone со скиллом Replica</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <a class="good" href="#m-otdel"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="8" r="2.5"/><circle cx="8" cy="16" r="2.5"/><circle cx="16" cy="16" r="2.5"/><path d="M10.5 8h3M16 10.5v3M13.5 16h-3"/></svg></span><span class="gt"><b>Отдел в Claude Code</b><span>4 ИИ-сотрудника и скиллы для них: от идеи до первых клиентов</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
       </div>
       <div class="goods-detail" id="g-detail" hidden>
     <section class="m-sec" id="m-install">
@@ -2227,6 +2229,96 @@ description: Утренняя планёрка — статус всех отд�
       </ul><p><a href="https://github.com/Jakeschincariol/replica-skill" target="_blank" rel="noopener" style="color:var(--blue);font-size:14px">Скилл Replica на GitHub ↗</a></p></div>
     </section>
 
+    <section class="m-sec" id="m-otdel">
+      <div class="sec-title"><h2>Отдел в Claude Code</h2><div class="mark" style="background-color:#fff"><b>17</b></div></div>
+      <div class="frame note-box"><h3>Что получится</h3><p>Четыре ИИ-сотрудника, которые работают цепочкой: аналитик находит, за что бизнес уже платит, продакт превращает это в продукт, разработчик собирает, менеджер по продажам находит первых клиентов. Важно не продать то, что вы умеете, а создать то, что людям действительно нужно.</p></div>
+      <div class="frame note-box"><h3>Как выбирали скиллы</h3><p>Только популярные наборы с десятками тысяч звёзд на GitHub — у малоизвестных скиллов чаще бывают дыры в безопасности. Число звёзд — по данным каталогов скиллов на ноябрь 2026.</p></div>
+      <div class="m-grid">
+        <div class="frame item" style="grid-column:1/-1">
+          <div class="label"><span>Сотрудник 1</span><i>01</i></div>
+          <div class="in"><h3>Аналитик</h3><p>Ищет, за что бизнес уже готов платить: разбирает конкурентов, отзывы и вакансии.</p><ul><li><b>competitor-analysis</b> — конкуренты, их сильные и слабые стороны, где можно отличиться</li><li><b>user-personas</b> и <b>sentiment-analysis</b> — портреты клиентов и разбор отзывов</li><li><b>pm-product-discovery</b> — проверка гипотез и разбор интервью</li></ul><p>Установка — внутри Claude Code:</p><div class="cmd wrap"><code>/plugin marketplace add phuryn/pm-skills</code><button class="copy">Копировать</button></div><div class="cmd wrap"><code>/plugin install pm-market-research@pm-skills</code><button class="copy">Копировать</button></div><div class="cmd wrap"><code>/plugin install pm-product-discovery@pm-skills</code><button class="copy">Копировать</button></div><p><a href="https://github.com/phuryn/pm-skills" target="_blank" rel="noopener" style="color:var(--blue);font-size:14px">phuryn/pm-skills на GitHub ↗</a> <span style="font-size:14px;opacity:.7">· ≈ 27 тыс. ★</span></p></div>
+        </div>
+
+        <div class="frame item" style="grid-column:1/-1">
+          <div class="label"><span>Сотрудник 2</span><i>02</i></div>
+          <div class="in"><h3>Продакт</h3><p>Превращает найденную боль в понятный продукт и ТЗ.</p><ul><li><b>create-prd</b> — подробное ТЗ из 8 разделов</li><li><b>user-stories</b> и <b>prioritization</b> — что делать в первой версии, а что потом</li></ul><p>Установка — внутри Claude Code:</p><div class="cmd wrap"><code>/plugin install pm-execution@pm-skills</code><button class="copy">Копировать</button></div><p><a href="https://github.com/phuryn/pm-skills" target="_blank" rel="noopener" style="color:var(--blue);font-size:14px">phuryn/pm-skills на GitHub ↗</a> <span style="font-size:14px;opacity:.7">· тот же набор</span></p></div>
+        </div>
+
+        <div class="frame item" style="grid-column:1/-1">
+          <div class="label"><span>Сотрудник 3</span><i>03</i></div>
+          <div class="in"><h3>Разработчик</h3><p>Собирает продукт по ТЗ и не пишет код, пока вы не одобрили план.</p><ul><li><b>brainstorming</b> — до кода уточняет идею вопросами и согласует дизайн по частям</li><li><b>writing-plans</b> — разбивает работу на маленькие задачи с проверкой</li><li><b>frontend-design</b> от Anthropic — интерфейсы без шаблонного «нейросетевого» вида</li></ul><p>Установка — внутри Claude Code:</p><div class="cmd wrap"><code>/plugin install superpowers@claude-plugins-official</code><button class="copy">Копировать</button></div><div class="cmd wrap"><code>/plugin marketplace add anthropics/skills</code><button class="copy">Копировать</button></div><div class="cmd wrap"><code>/plugin install example-skills@anthropic-agent-skills</code><button class="copy">Копировать</button></div><p><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener" style="color:var(--blue);font-size:14px">obra/superpowers на GitHub ↗</a> <span style="font-size:14px;opacity:.7">· ≈ 300 тыс. ★, Anthropic skills ≈ 150 тыс. ★</span></p></div>
+        </div>
+
+        <div class="frame item" style="grid-column:1/-1">
+          <div class="label"><span>Сотрудник 4</span><i>04</i></div>
+          <div class="in"><h3>Продажи</h3><p>Находит потенциальных клиентов и пишет каждому личное сообщение.</p><ul><li><b>prospecting</b> — список и проверка клиентов, есть режим для локального бизнеса: клиники, салоны, студии</li><li><b>cold-email</b> — первое сообщение, follow-up и ответы</li></ul><p>Установка — внутри Claude Code:</p><div class="cmd wrap"><code>npx skills add coreyhaines31/marketingskills --skill prospecting cold-email --agent claude-code</code><button class="copy">Копировать</button></div><p><a href="https://github.com/coreyhaines31/marketingskills" target="_blank" rel="noopener" style="color:var(--blue);font-size:14px">coreyhaines31/marketingskills на GitHub ↗</a> <span style="font-size:14px;opacity:.7">· ≈ 56 тыс. ★</span></p></div>
+        </div>
+
+      </div>
+      <div class="frame note-box"><h3>Важно про продажи</h3><ul><li>Только <b>персональные</b> сообщения под конкретную компанию. Массовая реклама на почту без согласия получателя запрещена законом о рекламе, а за спам в Telegram блокируют аккаунт.</li><li>Скилл prospecting сам не скрапит LinkedIn и Google Maps и не обходит капчи — работает с открытыми данными и сохраняет источник каждого контакта.</li><li>Пусть менеджер показывает вам текст перед отправкой.</li></ul></div>
+      <article class="frame item prompt">
+        <div class="label"><span>Шаг 1</span><i>01</i></div>
+        <div class="in">
+          <h3>Найм</h3>
+          <p>Установите скиллы выше, затем отправьте этот промпт в Claude Code — он создаст файлы четырёх сотрудников в папке .claude/agents.</p>
+          <div class="body long" id="pr-ot1">Создай в папке .claude/agents четырёх сотрудников — по файлу на каждого: analyst.md, product.md, developer.md, sales.md. В каждом файле: имя, короткое описание, когда его звать, и инструкция, какими скиллами он пользуется.
+
+1. Аналитик рынка (analyst). Ищет, за что бизнес уже готов платить. Скиллы: competitor-analysis, user-personas, sentiment-analysis, identify-assumptions. Разбирает вакансии на hh.ru через открытый API api.hh.ru, конкурентов и отзывы. Итог — гипотеза: какая задача бизнеса повторяется и сколько за неё платят.
+
+2. Продакт-менеджер (product). Превращает гипотезу в понятный продукт. Скиллы: create-prd, user-stories, prioritization. Итог — ТЗ: для кого продукт, какую боль решает, что входит в первую версию, что потом.
+
+3. Разработчик (developer). Собирает продукт по ТЗ. Скиллы: brainstorming и writing-plans из superpowers, frontend-design. Перед кодом показывает план и ждёт моего «ок».
+
+4. Менеджер по продажам (sales). Находит первых клиентов и пишет им. Скиллы: prospecting, cold-email. Только персональные сообщения под конкретную компанию, без массовых рассылок. Для каждого контакта сохраняет источник. Перед отправкой показывает мне текст.
+
+Цепочка: аналитик → продакт → разработчик → продажи. Каждый передаёт результат следующему в файле в папке docs/. Объясняй простыми словами — я не программист.</div>
+          <div class="foot"><span>Отправьте в Claude Code</span><button class="copy" data-p="pr-ot1">Копировать</button></div>
+        </div>
+      </article>
+
+      <article class="frame item prompt">
+        <div class="label"><span>Шаг 2</span><i>02</i></div>
+        <div class="in">
+          <h3>Гипотеза</h3>
+          <p>Вместо собеседований — разбор вакансий. Если бизнес нанимает людей на задачу и платит каждый месяц, это готовый спрос на продукт.</p>
+          <div class="body long" id="pr-ot2">Позови аналитика рынка. Задача: проверить гипотезу через вакансии на hh.ru.
+
+Ниша: <mark>[например: стоматологические клиники]</mark>
+Должность: <mark>[например: администратор клиники]</mark>
+Город: <mark>[например: Москва или вся Россия]</mark>
+
+1. Через открытый API api.hh.ru найди 50–100 актуальных вакансий.
+2. Выпиши обязанности и посчитай, какие повторяются чаще всего — в процентах.
+3. Отметь, какие из них можно закрыть ИИ-агентом или ботом.
+4. Укажи вилку зарплат — это то, сколько бизнес уже платит за эту задачу каждый месяц.
+5. Итог: 3 гипотезы продукта, по одной строке. Сохрани в docs/hypothesis.md.</div>
+          <div class="foot"><span>Замените выделенное и отправьте</span><button class="copy" data-p="pr-ot2">Копировать</button></div>
+        </div>
+      </article>
+
+      <div class="m-grid">
+        <div class="frame item" style="grid-column:1/-1">
+          <div class="label"><span>Шаг 3</span><i>03</i></div>
+          <div class="in"><h3>Разработка</h3><p>Скажите: «Позови продакта: по docs/hypothesis.md сделай ТЗ в docs/prd.md». Прочитайте ТЗ, поправьте. Затем: «Позови разработчика: собери первую версию по docs/prd.md». Разработчик покажет план — одобрите, и он начнёт.</p></div>
+        </div>
+      </div>
+      <article class="frame item prompt">
+        <div class="label"><span>Шаг 4</span><i>04</i></div>
+        <div class="in">
+          <h3>Клиенты</h3>
+          <p>Когда первая версия готова — отдайте её менеджеру по продажам.</p>
+          <div class="body long" id="pr-ot3">Позови менеджера по продажам. Продукт описан в docs/prd.md.
+
+1. Скиллом prospecting собери 20 потенциальных клиентов в нише <mark>[ниша и город]</mark>: компания, сайт, кто принимает решение, источник.
+2. Отбери 5 самых подходящих и объясни почему.
+3. Скиллом cold-email напиши каждому короткое личное сообщение: что увидел у них, какую задачу закроет продукт, одно предложение — созвон на 15 минут.
+4. Ничего не отправляй сам — покажи мне тексты.</div>
+          <div class="foot"><span>Замените выделенное и отправьте</span><button class="copy" data-p="pr-ot3">Копировать</button></div>
+        </div>
+      </article>
+
+    </section>
+
       </div>
     </div>
   </div>
@@ -2555,7 +2647,8 @@ const DETAIL = {
   "m-office": { t: "Мой офис в Claude", d: "7 сотрудников-агентов в Claude Code: роли, обучение и кнопка «Собрание»" },
   "m-team": { t: "Команда и навыки", d: "Плагины для 7 сотрудников и как подобрать свои под нишу" },
   "m-server": { t: "Claude на сервере", d: "Работает 24/7 без вашего ноутбука, управление с телефона" },
-  "m-app": { t: "Своё приложение", d: "Аналог платного сервиса на iPhone со скиллом Replica" }
+  "m-app": { t: "Своё приложение", d: "Аналог платного сервиса на iPhone со скиллом Replica" },
+  "m-otdel": { t: "Отдел в Claude Code", d: "4 ИИ-сотрудника и скиллы для них" }
 };
 const MAT_IDS = ["materials", ...Object.keys(DETAIL)];
 function route() {
