@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Avtopilot — система для стоматологий</title>
-<meta name="description" content="ИИ-администратор, аудит звонков, анализ приёма и отчёты в одной системе. Руководитель видит всё в телефоне.">
+<title>Автопилот — AI-директор для стоматологий</title>
+<meta name="description" content="AI-администратор, аудит звонков, анализ приёма и отчёты в одной системе. Руководитель видит всё в телефоне.">
 <meta name="theme-color" content="#000000">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/manrope-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Avtopilot — лендинг. Структура по мотивам Baselayer, цвета — нейтральная тёмная палитра, шрифт Manrope.
    Экраны продукта внутри — в стиле приложения (см. prototype/index.html). */
 :root{
@@ -97,7 +97,7 @@ section{position:relative}
 
 /* ---------- hero ---------- */
 .hero{padding-top:clamp(20px,3.5vh,40px);overflow:hidden}
-.hero .inner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(12px,1.8vh,16px)}
+.hero .inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(12px,1.8vh,16px);min-height:clamp(340px,47.6vh,429px)}
 .hero .h-hero{max-width:1240px}
 .hero .lead{font-size:clamp(16px,1.3vw,18px);max-width:780px}
 @media(max-width:640px){
@@ -107,7 +107,7 @@ section{position:relative}
   .top .btn{height:34px;padding:0 12px;font-size:10.5px}
   .logo{font-size:18px}.logo canvas{width:26px;height:26px}
   .hero{padding-top:44px}
-  .hero .inner{gap:14px}
+  .hero .inner{gap:14px;min-height:568px}
   .hero .h-hero{font-size:28px;line-height:1.08}
   .hero .btn-row{flex-direction:column;align-items:center;gap:8px;margin-top:6px}
   .hero .btn-row .btn{width:100%;max-width:300px}
@@ -120,11 +120,11 @@ section{position:relative}
 .stage-line{position:relative;height:1px;background:var(--rule)}
 .stage-line .plus{top:-6px}
 .stage-line .plus.l{left:calc(var(--gut) - 6px)}.stage-line .plus.r{right:calc(var(--gut) - 6px)}
-.stage{position:relative;height:clamp(400px,52vh,500px);overflow:hidden}
+.stage{position:relative;height:clamp(400px,52vh,500px);clip-path:inset(-600px 0 0 0)}
 .stage .bg-sphere{position:absolute;left:50%;top:50%;width:min(92vw,860px);aspect-ratio:1;transform:translate(-50%,-50%);opacity:.5;pointer-events:none}
 .glow{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;will-change:transform}
-.glow.g1{width:440px;height:340px;left:calc(50% - 400px);top:12%;background:radial-gradient(closest-side,rgba(70,130,255,.55),transparent);animation:drift1 14s ease-in-out infinite alternate}
-.glow.g2{width:400px;height:320px;left:calc(50% + 20px);top:22%;background:radial-gradient(closest-side,rgba(120,205,255,.42),transparent);animation:drift2 17s ease-in-out infinite alternate}
+.glow.g1{width:560px;height:440px;left:calc(50% - 480px);top:-22%;background:radial-gradient(closest-side,rgba(70,130,255,.55),transparent);animation:drift1 14s ease-in-out infinite alternate}
+.glow.g2{width:520px;height:420px;left:calc(50% - 40px);top:-12%;background:radial-gradient(closest-side,rgba(120,205,255,.42),transparent);animation:drift2 17s ease-in-out infinite alternate}
 @keyframes drift1{to{transform:translate(60px,30px) scale(1.1)}}
 @keyframes drift2{to{transform:translate(-50px,-24px) scale(1.12)}}
 .plusfield{position:absolute;left:0;right:0;bottom:0;height:150px;width:100%;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 60%);mask-image:linear-gradient(transparent,#000 60%)}
@@ -426,6 +426,15 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 /* ---------- подвал ---------- */
 .foot{border-top:1px solid var(--rule);padding-block:40px;color:var(--graphite);font-size:14px}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+.cur{display:flex;border:1px solid var(--rule-strong);border-radius:4px;overflow:hidden;margin-left:auto}
+.cur a{padding:0 12px;height:32px;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--graphite)}
+.cur a.on{background:var(--white);color:var(--abyss)}
+@media(min-width:900px){.cur{margin-left:0}}
+.contact-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;color:var(--graphite);font-size:14px;margin-top:4px}
+.contact-row .btn{height:40px;padding:0 16px;font-size:12px}
+.foot .legal{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:20px;border-top:1px solid var(--rule);font-size:13px}
+.foot .legal a{text-decoration:underline;text-underline-offset:3px}
+.foot .legal a:hover{color:var(--white)}
 
 /* появление секций */
 .fade{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -527,17 +536,18 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   <div class="wrap">
     <a href="#" class="logo" aria-label="Avtopilot"><canvas data-sphere data-n="420" data-r=".44" aria-hidden="true"></canvas>Avtopilot</a>
     <nav class="nav" aria-label="Разделы">
-      <a href="#how">Как работает</a>
+      <a href="case.html">Кейсы</a><a href="#how">Как работает</a>
       <a href="#calc">Калькулятор</a>
       <a href="#price">Тариф</a>
       <a href="#guarantee">Гарантия</a>
       <a href="#faq">Вопросы</a>
     </nav>
+    <div class="cur" role="group" aria-label="Валюта"><a href="?cur=rub" data-cur="RUB">₽</a><a href="?cur=kzt" data-cur="KZT">₸</a></div>
     <a href="#apply" class="btn btn-primary top-cta">Подключить</a>
     <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i></button>
   </div>
   <nav class="menu" id="menu" aria-label="Меню">
-    <a href="#how">Как работает</a>
+    <a href="case.html">Кейсы</a><a href="#how">Как работает</a>
     <a href="#calc">Калькулятор</a>
     <a href="#price">Тариф</a>
     <a href="#guarantee">Гарантия</a>
@@ -552,17 +562,15 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <section class="hero gridfield">
   <span class="plus" style="left:8%;top:18%"></span><span class="plus" style="right:9%;top:30%"></span><span class="plus" style="left:16%;bottom:12%"></span><span class="plus" style="right:20%;bottom:20%"></span>
   <div class="wrap inner">
-    <span class="eyebrow">Система для стоматологий</span>
-    <h1 class="h-hero">Ваша клиника теряет пациентов каждый день.<br><span class="muted">Вы просто этого не видите.</span></h1>
-    <p class="lead">Avtopilot отвечает пациентам, слушает звонки, анализирует приёмы и собирает все отчёты. Вы видите всё в телефоне.</p>
+    <h1 class="h-hero">AI-директор вашей клиники.</h1>
+    <p class="lead">Автопилот видит каждую потерю и называет причину по имени: ведёт пациента от первого сообщения до последнего визита и делает тот контроль, до которого у руководителя не доходят руки.</p>
     <div class="btn-row" style="justify-content:center">
-      <a href="#calc" class="btn btn-primary">Посчитать, сколько теряю</a>
-      <a href="#apply" class="btn btn-ghost">Подключить с гарантией</a>
+      <a href="#apply" class="btn btn-primary">Получить демо</a>
+      <a href="#how" class="btn btn-ghost">Как это работает</a>
     </div>
     <p class="note">Нет результата за первый месяц — вернём деньги</p>
   </div>
   <div class="stage-wrap" aria-hidden="true">
-    <div class="stage-line"><span class="plus l"></span><span class="plus r"></span></div>
     <div class="stage">
       <canvas class="bg-sphere" data-sphere data-n="3200" data-r=".44" data-amp=".2"></canvas>
       <div class="glow g1"></div><div class="glow g2"></div>
@@ -582,14 +590,16 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
     <div class="mosaic fade">
       <div class="cell"><span class="n">01</span><h3>Пациент написал в 23:40. Ему ответили в 10 утра.</h3><p>За ночь он уже записался в клинику, которая ответила быстрее.</p></div>
       <div class="cell"><span class="n">02</span><h3>Вы не знаете, что администратор говорит по телефону.</h3><p>«Дорого», «перезвоните позже», «свободно только через две недели» — и пациент не записался. А вы видите только пустые окна в расписании.</p></div>
-      <div class="cell"><span class="n">03</span><h3>Пациент ушёл «подумать» и не вернулся.</h3><p>Ему озвучили план лечения на 180 000 ₽, но никто не перезвонил и не ответил на сомнения. Через месяц он лечится в другой клинике.</p></div>
+      <div class="cell"><span class="n">03</span><h3>Врач озвучил план на 180 000 ₽ — и пациент ушёл «подумать».</h3><p>Сумму назвали, а что пациент за неё получит — не объяснили. Никто не перезвонил и не ответил на сомнения. Через месяц он лечится в другой клинике.</p></div>
       <div class="cell"><span class="n">04</span><h3>Отчёты — в конце месяца, вручную, в Excel.</h3><p>Сколько было первичных? Сколько согласились на план? Почему просела выручка? Ответ — через неделю и «примерно».</p></div>
       <div class="cell"><span class="n">05</span><h3>Стоит вам уехать в отпуск — всё начинает сыпаться.</h3><p>Клиника держится на вашем личном контроле. Без вас никто не проверяет, не напоминает, не дожимает.</p></div>
-      <div class="cell"><span class="n">06</span><h3>Новый администратор — снова обучение с нуля.</h3><p>Текучка на ресепшене, ошибки повторяются, стандарты живут только у вас в голове.</p></div>
+      <div class="cell"><span class="n">06</span><h3>Куратор не донёс ценность лечения.</h3><p>Пациент пропал, а вы не знаете, на каком этапе и почему. В отчёте — просто «не дошёл».</p></div>
     </div>
     <p class="punch fade">Каждая из этих ситуаций — <span>деньги, которые уже были у вас в руках.</span></p>
+    <div class="btn-row fade" style="justify-content:center;margin-top:32px"><a class="btn btn-primary" href="case.html">Кейсы клиник</a></div>
   </div>
 </section>
+
 
 <!-- ============ 3. КАЛЬКУЛЯТОР ПОТЕРЬ ============ -->
 <section class="sec rule-top" id="calc">
@@ -616,7 +626,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
           <p class="loss-sub" id="loss-sub"></p>
         </div>
         <div class="vs">
-          <div><small>Avtopilot в месяц</small><b class="num" id="cost">0 ₽</b></div>
+          <div><small>Автопилот в месяц</small><b class="num" id="cost">0 ₽</b></div>
           <div><small>Потери больше в</small><b class="num" id="ratio">0 раз</b></div>
         </div>
         <a href="#apply" class="btn btn-primary">Остановить потери</a>
@@ -631,16 +641,16 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   <div class="wrap">
     <div class="sec-head center fade" style="text-align:center">
       <span class="eyebrow">Как работает</span>
-      <h2 class="h-sec">Avtopilot ведёт пациента от первого сообщения до оплаченного плана</h2>
+      <h2 class="h-sec">AI-администратор ведёт пациентов. AI-управляющий контролирует команду.</h2>
     </div>
 
     <div class="steps">
       <!-- шаг 1: чат -->
       <div class="step">
         <div class="txt fade">
-          <span class="stepn">01 — ИИ-АДМИНИСТРАТОР</span>
+          <span class="stepn">01 — AI-АДМИНИСТРАТОР</span>
           <h3 class="h-step">Пациент пишет ночью — ему отвечают за минуту</h3>
-          <p class="lead">ИИ-администратор работает круглосуточно в мессенджерах: отвечает по вашему прайсу, подбирает время по расписанию и записывает. Сложный вопрос — передаёт живому администратору.</p>
+          <p class="lead">AI-администратор работает круглосуточно в мессенджерах: отвечает по вашему прайсу, подбирает время по расписанию и записывает. Сложный вопрос — передаёт живому администратору.</p>
           <ul><li>Запись, перенос, напоминания</li><li>Только ваши цены и ваше расписание</li><li>Ни одной потерянной заявки ночью и в выходные</li></ul>
         </div>
         <div class="console fade">
@@ -656,7 +666,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
       <!-- шаг 2: звонок -->
       <div class="step flip">
         <div class="txt fade">
-          <span class="stepn">02 — АУДИТ ЗВОНКОВ</span>
+          <span class="stepn">02 — AI-УПРАВЛЯЮЩИЙ · ЗВОНКИ</span>
           <h3 class="h-step">Каждый звонок прослушан и оценён</h3>
           <p class="lead">Система слушает разговоры администраторов, оценивает по вашему чек-листу и показывает, где именно потеряли пациента.</p>
           <ul><li>Оценка каждого звонка и отчёт за день</li><li>Типичные ошибки и что улучшить</li><li>Вы знаете, почему пациент не записался</li></ul>
@@ -685,9 +695,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
       <!-- шаг 3: приём -->
       <div class="step">
         <div class="txt fade">
-          <span class="stepn">03 — АНАЛИЗ ПРИЁМА</span>
+          <span class="stepn">03 — AI-УПРАВЛЯЮЩИЙ · ПРИЁМ</span>
           <h3 class="h-step">Врач нажимает одну кнопку — план лечения готов</h3>
-          <p class="lead">Avtopilot записывает разговор врача с пациентом. Через пару минут — заключение, план лечения с ценами из вашего прайса и заполненная карточка для МИС.</p>
+          <p class="lead">Автопилот записывает разговор врача с пациентом. Через пару минут — заключение, план лечения с ценами из вашего прайса и заполненная карточка для МИС.</p>
           <ul><li>Врач не тратит время на бумаги</li><li>План с ценами сразу после приёма</li><li>Карточка копируется в вашу МИС одной кнопкой</li></ul>
         </div>
         <div class="console fade">
@@ -720,7 +730,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
       <!-- шаг 4: сводка -->
       <div class="step flip">
         <div class="txt fade">
-          <span class="stepn">04 — ТРЕКЕР И ОТЧЁТЫ</span>
+          <span class="stepn">04 — AI-УПРАВЛЯЮЩИЙ · ОТЧЁТЫ</span>
           <h3 class="h-step">Вся клиника — в одном экране вашего телефона</h3>
           <p class="lead">Пациент ушёл «подумать» — система сама ставит задачу перезвонить. Утром вы открываете сводку и уже знаете, кому что сказать.</p>
           <ul><li>Первичные, планы лечения, конверсия — каждый день</li><li>Задачи ставятся сами, никто не теряется</li><li>Контроль из любой точки мира</li></ul>
@@ -758,7 +768,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
     </div>
     <div class="all-in fade" style="justify-content:flex-start"><span>Всё включено · Без доплат за модули</span></div>
     <div class="mods fade">
-      <div class="mod"><div class="mod-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><h3>ИИ-администратор</h3></div><p>Отвечает в мессенджерах 24/7, записывает, переносит, напоминает.</p><span class="gain">Ни одной потерянной заявки ночью и в выходные</span></div>
+      <div class="mod"><div class="mod-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><h3>AI-администратор</h3></div><p>Отвечает в мессенджерах 24/7, записывает, переносит, напоминает.</p><span class="gain">Ни одной потерянной заявки ночью и в выходные</span></div>
       <div class="mod"><div class="mod-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg><h3>Аудит звонков</h3></div><p>Слушает каждый звонок, оценивает по чек-листу, находит ошибки.</p><span class="gain">Вы знаете, почему пациент не записался</span></div>
       <div class="mod"><div class="mod-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><h3>Анализ приёма</h3></div><p>Записывает разговор врача с пациентом, делает заключение и план лечения.</p><span class="gain">План с ценами готов сразу после приёма</span></div>
       <div class="mod"><div class="mod-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="M8 16l4-5 3 3 5-6"/></svg><h3>Отчёты</h3></div><p>Первичные, планы лечения, конверсия — по врачам и филиалам.</p><span class="gain">Цифры каждый день, без Excel</span></div>
@@ -768,12 +778,29 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   </div>
 </section>
 
+
+<!-- ============ ПОЧЕМУ МЫ ============ -->
+<section class="sec rule-top" id="why">
+  <div class="wrap">
+    <div class="sec-head fade">
+      <span class="eyebrow">Почему Автопилот</span>
+      <h2 class="h-sec">Не ещё один «ИИ-помощник», а контроль всего пути пациента</h2>
+    </div>
+    <div class="mosaic fade">
+      <div class="cell"><span class="n">Другие закрывают один участок</span><h3>Мы ведём весь путь пациента</h3><p>От первого сообщения до оплаченного плана и последнего визита.</p></div>
+      <div class="cell"><span class="n">Другие слушают звонки</span><h3>Мы контролируем всю команду</h3><p>Администраторов, врачей и кураторов — каждый день.</p></div>
+      <div class="cell"><span class="n">Другие дают графики</span><h3>Мы называем причину каждой потери</h3><p>С конкретным этапом и конкретным сотрудником.</p></div>
+    </div>
+    <p class="punch fade">Без замены МИС и переучивания команды. <span>Данные хранятся в России по 152-ФЗ.</span></p>
+  </div>
+</section>
+
 <!-- ============ 6. ПРИМЕРЫ РАСЧЁТА ============ -->
 <section class="sec rule-top" id="cases">
   <div class="wrap">
     <div class="sec-head fade">
       <span class="eyebrow">Примеры расчёта</span>
-      <h2 class="h-sec">Что Avtopilot даёт клинике вашего размера</h2>
+      <h2 class="h-sec">Что Автопилот даёт клинике вашего размера</h2>
       <p class="lead">Это расчёт на типичных клиниках, а не отзывы.</p>
     </div>
     <div class="cases" id="cases-grid">
@@ -782,27 +809,27 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
           <div class="cgauge" data-val="27" data-max="30" data-txt="×{v}"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" class="gbg"/><circle cx="32" cy="32" r="27" class="gfg" transform="rotate(-90 32 32)"/></svg><b class="num">0</b><span>окупаемость</span></div></div>
         <dl>
           <dt><span>Было</span><span class="cst"><span class="ld"><i></i><i></i><i></i></span><span class="pill bad">Потери</span></span></dt><dd>Один администратор, после 20:00 заявки никто не обрабатывает</dd>
-          <dt><span>С Avtopilot</span><span class="cst"><span class="ld"><i></i><i></i><i></i></span><span class="pill good">+25 записей</span></span></dt><dd>Ночные и выходные заявки — около 25 записей в месяц</dd>
+          <dt><span>С Автопилотом</span><span class="cst"><span class="ld"><i></i><i></i><i></i></span><span class="pill good">+25 записей</span></span></dt><dd>Ночные и выходные заявки — около 25 записей в месяц</dd>
         </dl>
-        <div class="case-m"><div><small>Дополнительно</small><b class="plus-v num" data-cnt="600000" data-fmt="rub">≈ 0 ₽</b></div><div><small>Avtopilot</small><b class="num" data-cnt="22350" data-fmt="rub0">0 ₽</b></div></div>
+        <div class="case-m"><div><small>Дополнительно</small><b class="plus-v num" data-cnt="600000" data-fmt="rub">≈ 0 ₽</b></div><div><small>Автопилот</small><b class="num" data-cnt="22350" data-fmt="rub0">0 ₽</b></div></div>
       </article>
       <article class="case">
         <div class="case-h"><div><small>Пример · 4 кресла</small><h3>Имплантация и ортопедия</h3></div>
           <div class="cgauge" data-val="20" data-max="30" data-txt="×{v}"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" class="gbg"/><circle cx="32" cy="32" r="27" class="gfg" transform="rotate(-90 32 32)"/></svg><b class="num">0</b><span>окупаемость</span></div></div>
         <dl>
           <dt><span>Было</span><span class="cst"><span class="ld"><i></i><i></i><i></i></span><span class="pill bad">Потери</span></span></dt><dd>Пациенты уходят «подумать», половина не возвращается</dd>
-          <dt><span>С Avtopilot</span><span class="cst"><span class="ld"><i></i><i></i><i></i></span><span class="pill good">+5 планов</span></span></dt><dd>Готовый план с ценами после приёма, система напоминает перезвонить — +5 планов в месяц по 150 000 ₽</dd>
+          <dt><span>С Автопилотом</span><span class="cst"><span class="ld"><i></i><i></i><i></i></span><span class="pill good">+5 планов</span></span></dt><dd>Готовый план с ценами после приёма, система напоминает перезвонить — +5 планов в месяц по 150 000 ₽</dd>
         </dl>
-        <div class="case-m"><div><small>Дополнительно</small><b class="plus-v num" data-cnt="750000" data-fmt="rub">≈ 0 ₽</b></div><div><small>Avtopilot</small><b class="num" data-cnt="37250" data-fmt="rub0">0 ₽</b></div></div>
+        <div class="case-m"><div><small>Дополнительно</small><b class="plus-v num" data-cnt="750000" data-fmt="rub">≈ 0 ₽</b></div><div><small>Автопилот</small><b class="num" data-cnt="37250" data-fmt="rub0">0 ₽</b></div></div>
       </article>
       <article class="case">
         <div class="case-h"><div><small>Пример · 8 кресел</small><h3>Сеть из двух филиалов</h3></div>
           <div class="cgauge" data-val="60" data-max="100" data-txt="{v}%"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" class="gbg"/><circle cx="32" cy="32" r="27" class="gfg" transform="rotate(-90 32 32)"/></svg><b class="num">0</b><span>запись</span></div></div>
         <dl>
           <dt><span>Было</span><span class="cst"><span class="ld"><i></i><i></i><i></i></span><span class="pill bad">Нет контроля</span></span></dt><dd>Владелец не знает, что происходит во втором филиале</dd>
-          <dt><span>С Avtopilot</span><span class="cst"><span class="ld"><i></i><i></i><i></i></span><span class="pill good">Контроль</span></span></dt><dd>Филиалы и сотрудники сравниваются каждый день, слабые места видны сразу</dd>
+          <dt><span>С Автопилотом</span><span class="cst"><span class="ld"><i></i><i></i><i></i></span><span class="pill good">Контроль</span></span></dt><dd>Филиалы и сотрудники сравниваются каждый день, слабые места видны сразу</dd>
         </dl>
-        <div class="case-m"><div><small>Звонок → запись</small><b class="plus-v num" data-cnt="60" data-fmt="conv">45% → 45%</b></div><div><small>Avtopilot</small><b class="num" data-cnt="67050" data-fmt="rub0">0 ₽</b></div></div>
+        <div class="case-m"><div><small>Звонок → запись</small><b class="plus-v num" data-cnt="60" data-fmt="conv">45% → 45%</b></div><div><small>Автопилот</small><b class="num" data-cnt="67050" data-fmt="rub0">0 ₽</b></div></div>
       </article>
     </div>
     <div class="case-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
@@ -826,7 +853,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
         <div class="rng"><label for="p-chairs">Сколько у вас кресел <b class="num" data-out="pchairs"></b></label><input type="range" id="p-chairs" min="1" max="10" step="1" value="3"></div>
         <div class="price-big"><b class="num" id="p-total">29 800 ₽</b><span id="p-per">в месяц</span></div>
         <ul class="incl">
-          <li>ИИ-администратор в мессенджерах</li><li>Аудит всех звонков</li>
+          <li>AI-администратор в мессенджерах</li><li>Аудит всех звонков</li>
           <li>Запись и анализ приёмов</li><li>План лечения с ценами</li>
           <li>Отчёты по врачам и филиалам</li><li>Трекер задач</li>
           <li>Сводки руководителю в телефоне</li><li>Поддержка и обновления</li>
@@ -854,13 +881,13 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
     <div class="fade" style="display:flex;flex-direction:column;gap:24px">
       <span class="eyebrow">Гарантия</span>
       <h2 class="h-sec">Нет результата — вернём деньги</h2>
-      <p class="lead">Если за первый месяц Avtopilot не принёс клинике больше, чем стоит подписка, — вернём 100% оплаты. Результат считает сама система.</p>
+      <p class="lead">Если за первый месяц Автопилот не принёс клинике больше, чем стоит подписка, — вернём 100% оплаты. Результат считает сама система.</p>
     </div>
     <div class="fade">
       <p class="eyebrow" style="margin:0 0 16px">Что считаем результатом</p>
       <div class="g-list">
-        <div><b>01</b><p>Пациенты, которых записал ИИ-администратор — вечером, ночью и в выходные</p></div>
-        <div><b>02</b><p>Пациенты, которые согласились на план лечения после приёма в Avtopilot</p></div>
+        <div><b>01</b><p>Пациенты, которых записал AI-администратор — вечером, ночью и в выходные</p></div>
+        <div><b>02</b><p>Пациенты, которые согласились на план лечения после приёма в Автопилоте</p></div>
         <div><b>03</b><p>Пропущенные звонки и заявки, по которым система поставила задачу и пациента вернули</p></div>
       </div>
       <p class="fine" style="margin-top:16px">Условия гарантии — в договоре: подключены мессенджеры и звонки, записано не меньше 70% приёмов.</p>
@@ -903,7 +930,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
     <div class="faq fade">
       <details><summary>ИИ не будет отвечать пациентам глупости?</summary><p>Отвечает только по вашему прайсу и расписанию. Сложный вопрос — передаёт администратору.</p></details>
       <details><summary>Врачи будут против записи?</summary><p>Запись нужна, чтобы снять с врача бумажную работу: карточка и план заполняются сами. Врач может поставить паузу.</p></details>
-      <details><summary>Мы работаем в своей МИС. Придётся менять?</summary><p>Нет. Avtopilot заполняет шаблон, который копируется в вашу МИС одной кнопкой.</p></details>
+      <details><summary>Мы работаем в своей МИС. Придётся менять?</summary><p>Нет. Автопилот заполняет шаблон, который копируется в вашу МИС одной кнопкой.</p></details>
       <details><summary>А если у нас 1 кресло?</summary><p>Подходит. 14 900 ₽ в месяц, всё включено.</p></details>
       <details><summary>Можно отказаться?</summary><p>Да, в любой момент. Договор помесячный.</p></details>
       <details><summary>Что с законом о персональных данных?</summary><p>Данные хранятся в России, пациент даёт согласие на запись, мы подписываем с клиникой поручение на обработку данных.</p></details>
@@ -915,20 +942,20 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <section class="sec rule-top gridfield" id="apply">
   <div class="wrap final">
     <div class="fade" style="display:flex;flex-direction:column;gap:24px">
-      <span class="eyebrow">Подключение с гарантией</span>
-      <h2 class="h-sec">Каждый день без Avtopilot — это пациенты, которые записались к конкурентам.</h2>
-      <p class="lead">Оставьте заявку — перезвоним, покажем систему и посчитаем результат для вашей клиники.</p>
+      <span class="eyebrow">Презентация и живое демо</span>
+      <h2 class="h-sec">Покажем Автопилот на живой демонстрации — на примере вашей клиники.</h2>
+      <p class="lead">Оставьте заявку — пришлём презентацию, созвонимся на 20 минут и посчитаем, где теряет деньги именно ваша клиника. Клиника работает — вы фокусируетесь на росте.</p>
     </div>
     <form class="form fade" id="lead" novalidate>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="fld2">
         <div class="fld"><label for="f-name">Имя</label><input id="f-name" name="name" autocomplete="name" required></div>
         <div class="fld"><label for="f-phone">Телефон</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
       </div>
-      <div class="fld"><label for="f-clinic">Клиника и город</label><input id="f-clinic" name="clinic" required></div>
-      <div class="fld"><label for="f-chairs">Сколько кресел</label><input id="f-chairs" name="chairs" type="number" min="1" inputmode="numeric"></div>
-      <label class="agree"><input type="checkbox" name="agree" required><span>Согласен на обработку персональных данных и с <a href="#">политикой конфиденциальности</a></span></label>
-      <button class="btn btn-primary" type="submit">Подключить с гарантией</button>
+      <label class="agree"><input type="checkbox" name="agree" required><span>Согласен на обработку персональных данных и с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a></span></label>
+      <button class="btn btn-primary" type="submit">Получить демо</button>
       <p class="form-msg" id="form-msg" role="status"></p>
+      <div class="contact-row"><span>Или напишите сразу:</span><a class="btn btn-ghost" href="https://t.me/nikanikabu" target="_blank" rel="noopener">Telegram</a><a class="btn btn-ghost" href="https://wa.me/79122938598" target="_blank" rel="noopener">WhatsApp</a></div>
     </form>
   </div>
 </section>
@@ -938,7 +965,11 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <footer class="foot">
   <div class="wrap">
     <a href="#" class="logo"><canvas data-sphere data-n="420" data-r=".44" aria-hidden="true"></canvas>Avtopilot</a>
-    <span>Система для стоматологий · © 2026</span>
+    <span>AI-директор для стоматологий · © 2026</span>
+    <div class="legal">
+      <span>ИП ПОПОВА ВЕРОНИКА ДЕНИСОВНА · ИИН 981204450621</span>
+      <span><a href="mailto:avtopilot.support@gmail.com">avtopilot.support@gmail.com</a> · <a href="oferta.html">Оферта</a> · <a href="privacy.html">Политика конфиденциальности</a></span>
+    </div>
   </div>
 </footer>
 
@@ -947,7 +978,31 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // короткие слова (предлоги, союзы) переносятся вместе со следующим словом, тире не начинает строку
   const nb = t => { let p; do { p = t; t = t.replace(/(^|[\s(«"—\u00a0])([А-Яа-яЁё]{1,3}) +(?=\S)/g, "$1$2\u00a0"); } while (p !== t); return t.replace(/ +—/g, "\u00a0—"); };
-  const rub = n => Math.round(n).toLocaleString("ru-RU").replace(/,/g, " ") + " ₽";
+  /* ---------- валюта: ₽ / ₸ (внутри все суммы в рублях, в тенге пересчитываются) ---------- */
+  const RATE = 5.58; // тенге за 1 рубль — обновлять по курсу
+  const qs = new URLSearchParams(location.search);
+  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "");
+  const KZT = qs.get("cur") === "kzt" || (qs.get("cur") !== "rub" && /^Asia\/(Almaty|Qyzylorda|Aqtobe|Aqtau|Atyrau|Oral|Qostanay)$/.test(tz));
+  const spaced = n => Math.round(n).toLocaleString("ru-RU").replace(/,/g, " ");
+  const toKzt = n => {
+    if (n >= 14900 && (n - 14900) % 7450 === 0) return 83000 + 41500 * ((n - 14900) / 7450); // тариф: ровные цифры
+    const v = n * RATE, step = v < 5000 ? 100 : v < 100000 ? 500 : 1000;
+    return Math.round(v / step) * step;
+  };
+  const rub = n => KZT ? spaced(toKzt(n)) + " ₸" : spaced(n) + " ₽";
+  const cvt = s => !KZT ? s : s
+    .replace(/(\d+)(\s|\u00a0)млн(\s|\u00a0)₽/g, (m, d) => Math.round(+d * RATE) + "\u00a0млн\u00a0₸")
+    .replace(/(\d[\d\u00a0 ]*)(\s|\u00a0)?₽/g, (m, d) => rub(+d.replace(/[\s\u00a0]/g, "")));
+  if (KZT) { // статичные суммы в тексте страницы
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const L = []; while (w.nextNode()) { const n = w.currentNode; if (n.nodeValue.includes("₽") && !/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName)) L.push(n); }
+    L.forEach(n => n.nodeValue = cvt(n.nodeValue));
+  }
+  document.querySelectorAll("[data-cur]").forEach(a => {
+    a.classList.toggle("on", (a.dataset.cur === "KZT") === KZT);
+    a.addEventListener("click", e => { e.preventDefault(); location.href = `?cur=${a.dataset.cur.toLowerCase()}&y=${Math.round(scrollY)}`; });
+  });
+  if (qs.has("y")) { const y = +qs.get("y"); history.replaceState(null, "", `?cur=${KZT ? "kzt" : "rub"}`); requestAnimationFrame(() => scrollTo({ top: y, behavior: "instant" })); }
   const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
 
   /* ---------- сфера из частиц (как src/components/Sphere.tsx) ---------- */
@@ -1049,7 +1104,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
       ["План лечения", "Имплантация 4.6", "Согласован", "good"]] },
     { t: "Пропущенный звонок", s: "19:52 · клиника закрыта", rows: [
       ["Звонок", "Пропущен после закрытия", "Пропущен", "warn"],
-      ["ИИ-администратор", "Написал пациенту в WhatsApp", "Написал", "info"],
+      ["AI-администратор", "Написал пациенту в WhatsApp", "Написал", "info"],
       ["Ответ", "«Нужна чистка зубов»", "Получен", "info"],
       ["Запись", "Суббота, 12:00", "Записан", "good"]] },
     { t: "Пора на гигиену", s: "Смирнова Е. · прошло 6 месяцев", rows: [
@@ -1063,6 +1118,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
       ["Планы лечения", "4 из 7 согласованы", "412 000 ₽", "good"],
       ["Внимание", "5 пациентов ждут звонка", "Задачи", "warn"]] },
   ];
+  STORIES.forEach(s => s.rows.forEach(r => { r[1] = cvt(r[1]); r[2] = cvt(r[2]); }));
   const track = document.getElementById("track");
   const cards = STORIES.map(st => {
     const el = document.createElement("div");
@@ -1195,7 +1251,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
     }, { threshold: 0.35 }).observe(el);
   }
 
-  // 1. чат ИИ-администратора
+  // 1. чат AI-администратора
   runWhenVisible(document.querySelector('[data-demo="chat"]'), async el => {
     const box = el.querySelector(".chat");
     box.innerHTML = "";
@@ -1276,7 +1332,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   runWhenVisible(document.querySelector('[data-demo="owner"]'), async el => {
     const rows = [...el.querySelectorAll(".reveal")], bar = el.querySelector(".bar i");
     rows.forEach(r => r.classList.remove("on")); bar.style.width = "0";
-    el.querySelectorAll("[data-count]").forEach(c => c.textContent = c.hasAttribute("data-rub") ? "0 ₽" : "0");
+    el.querySelectorAll("[data-count]").forEach(c => c.textContent = c.hasAttribute("data-rub") ? rub(0) : "0");
     await wait(300);
     el.querySelectorAll("[data-count]").forEach(c => countTo(c, +c.dataset.count, 1200, c.hasAttribute("data-rub") ? v => rub(v) : undefined));
     bar.style.width = bar.dataset.w;
@@ -1308,7 +1364,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
     }
     function metric(b) {
       const v = +b.dataset.cnt, f = b.dataset.fmt;
-      const show = x => b.textContent = f === "rub" ? `≈ ${fmtNum(x)} ₽` : f === "conv" ? `45% → ${Math.round(45 + (v - 45) * x / v)}%` : `${fmtNum(x)} ₽`;
+      const show = x => b.textContent = f === "rub" ? `≈ ${rub(x)}` : f === "conv" ? `45% → ${Math.round(45 + (v - 45) * x / v)}%` : rub(x);
       if (reduce) return show(v);
       const t0 = performance.now();
       const st = now => { const p = Math.min(1, (now - t0) / 1300), e = 1 - Math.pow(1 - p, 3); show(v * e); if (p < 1) requestAnimationFrame(st); };
@@ -1350,19 +1406,53 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   })();
 
   /* ---------- форма: отправку заявок подключим позже ---------- */
-  const LEAD_ENDPOINT = ""; // сюда — адрес приёма заявок (Telegram-бот / почта)
+  const LEAD_ENDPOINT = "https://46-21-245-227.sslip.io/api/lead"; // приём заявок: приложение присылает их владельцу в Telegram
   $("lead").addEventListener("submit", async e => {
     e.preventDefault();
-    const f = e.target, msg = $("form-msg");
-    if (!f.name.value.trim() || !f.phone.value.trim() || !f.clinic.value.trim()) { msg.textContent = "Заполните имя, телефон и клинику."; return; }
+    const f = e.target, msg = $("form-msg"), btn = f.querySelector("button[type=submit]");
+    if (!f.name.value.trim() || !f.phone.value.trim()) { msg.textContent = "Заполните имя и телефон."; return; }
     if (!f.agree.checked) { msg.textContent = "Нужно согласие на обработку персональных данных."; return; }
-    if (!LEAD_ENDPOINT) { msg.innerHTML = 'Чтобы заявка точно дошла, напишите в Telegram: <a href="https://t.me/nikanikabu" target="_blank" rel="noopener">@nikanikabu</a>'; return; }
+    btn.disabled = true; msg.textContent = "Отправляем…";
     try {
-      const r = await fetch(LEAD_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(f))) });
+      const r = await fetch(LEAD_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: f.name.value, phone: f.phone.value, agree: true, website: f.website.value }) });
+      if (r.status === 429) { msg.textContent = "Слишком много заявок с этого устройства. Попробуйте позже или напишите нам в мессенджер."; return; }
       if (!r.ok) throw 0;
-      f.reset(); msg.textContent = "Спасибо! Перезвоним в течение часа в рабочее время.";
-    } catch { msg.textContent = "Не получилось отправить. Попробуйте ещё раз."; }
+      f.reset(); msg.textContent = "Спасибо! Заявка принята, мы свяжемся с вами.";
+    } catch { msg.textContent = "Не получилось отправить заявку. Напишите нам в Telegram или WhatsApp — кнопки ниже."; }
+    finally { btn.disabled = false; }
   });
+})();
+</script>
+<script>
+/* типографика: предлоги и союзы не висят в конце строки, тире не начинает строку,
+   на последней строке блока — минимум два полноценных слова */
+(() => {
+  const SKIP = new Set(["SCRIPT","STYLE","TEXTAREA","INPUT","CODE","PRE","CANVAS","SVG"]);
+  const SHORT = /(^|[\s («"„])([А-Яа-яЁёA-Za-z]{1,2}|[Бб]ез|[Дд]ля|[Пп]од|[Нн]ад|[Пп]ри|[Пп]ро|[Ии]ли|[Кк]ак|[Чч]ем) (?=\S)/gu;
+  const fix = t => { let p; do { p = t; t = t.replace(SHORT, "$1$2 "); } while (p !== t);
+    return t.replace(/(\d) (?=\d{3}(\D|$))/g, "$1\u00a0").replace(/ (₽|₸|%|млн|тыс\.?|руб\.?|мин\b)/g, "\u00a0$1").replace(/ (—|–|→|\+|=)/g, " $1").replace(/(^|[\s («])([А-ЯЁA-Z]{1,3})-(?=[А-Яа-яЁёA-Za-z])/g, "$1$2‑"); };
+  const ok = n => { for (let e = n.parentElement; e; e = e.parentElement) if (SKIP.has(e.tagName)) return false; return true; };
+  const walk = root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const L = []; while (w.nextNode()) if (ok(w.currentNode)) L.push(w.currentNode);
+    L.forEach(n => { const v = fix(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }); };
+  const isFull = x => /[А-Яа-яЁёA-Za-z]{3,}|^\d/.test(x);
+  const tail = root => root.querySelectorAll("h1,h2,h3,h4,p,li,dt,dd,label,small,blockquote,.lead,.punch").forEach(el => {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest(".num,[data-out]") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const T = []; while (w.nextNode()) T.push(w.currentNode);
+    for (let k = T.length - 1, done = false; k >= 0 && !done; k--) {
+      let v = T[k].nodeValue;
+      for (let pos = v.length - 1; pos >= 0; pos--) {
+        if (!/[ \n\t]/.test(v[pos])) continue;
+        const after = (v.slice(pos + 1) + T.slice(k + 1).map(n => n.nodeValue).join("")).trim();
+        if (!after) continue;
+        if (after.split(/[\s ]+/).filter(isFull).length >= 2) { done = true; break; }
+        v = v.slice(0, pos) + " " + v.slice(pos + 1);
+      }
+      T[k].nodeValue = v;
+    }
+  });
+  const run = (r = document.body) => { walk(r); tail(r); };
+  run(); new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) run(n); }))).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
 </body>
