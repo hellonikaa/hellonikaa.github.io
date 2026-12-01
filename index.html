@@ -649,6 +649,33 @@ body.mats footer { display: none; }
 .gt b { font-family: var(--hero); font-weight: 800; text-transform: uppercase; font-size: max(17px, 1.65vw); line-height: 1.12; letter-spacing: 0.005em; }
 .gt span { font-size: max(13px, 1vw); line-height: 1.25; }
 .good .go { width: 1.4vw; height: 1.4vw; min-width: 16px; min-height: 16px; justify-self: center; }
+.pl-tools { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.pl-tools p { font-size: 14px; opacity: .75; flex: 1 1 260px; }
+.copy.pl-all { border: 0; border-radius: 5px; background: var(--blue); color: #fff; padding: 14px 20px; font-size: 16px; }
+.copy.pl-all.ok { background: var(--ink); }
+.pl-acc { grid-column: 1 / -1; }
+.pl-acc summary { list-style: none; display: flex; align-items: center; gap: 14px; padding: 14px 16px; cursor: pointer; color: var(--blue); }
+.pl-acc summary::-webkit-details-marker { display: none; }
+.pl-n { flex: none; font-family: var(--display); font-weight: 800; font-size: 15px; opacity: .6; width: 24px; }
+.pl-t { flex: 1 1 auto; display: grid; gap: 4px; min-width: 0; }
+.pl-t b { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 22px; line-height: 1; }
+.pl-t span { font-size: 14.5px; color: var(--ink); }
+.pl-st { flex: none; display: grid; justify-items: end; font-family: var(--display); font-weight: 800; font-size: 17px; white-space: nowrap; }
+.pl-st small { font-family: inherit; font-weight: 500; font-size: 11px; text-transform: uppercase; opacity: .6; letter-spacing: .03em; }
+.pl-chev { flex: none; width: 22px !important; height: 22px !important; min-width: 22px; transition: transform .3s; }
+.pl-acc[open] .pl-chev { transform: rotate(180deg); }
+.pl-acc[open] summary { border-bottom: var(--rule); }
+.pl-acc .in { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 12px; }
+.pl-acc .in p { font-size: 15.5px; }
+.pl-role { font-family: var(--display); font-weight: 800; text-transform: uppercase; color: var(--blue); font-size: 15px; }
+.pl-acc dl { margin: 0; display: grid; gap: 10px; font-size: 14.5px; }
+.pl-acc dt { font-family: var(--display); font-weight: 800; text-transform: uppercase; color: var(--blue); font-size: 15px; }
+.pl-acc dd { margin: 2px 0 0; }
+@media (max-width: 600px) { .pl-acc summary { gap: 10px; padding: 12px; } .pl-t b { font-size: 18px; } .pl-t span { font-size: 13.5px; } .pl-st { font-size: 15px; } .pl-st small { font-size: 9.5px; } .pl-n { display: none; } .pl-chev { width: 18px !important; height: 18px !important; min-width: 18px; } }
+.pl-group { grid-column: 1 / -1; padding: 1.6vw 0 0.4vw; color: var(--blue); }
+.pl-group h4 { font-family: var(--hero); font-weight: 800; text-transform: uppercase; font-size: max(20px, 1.9vw); line-height: 1.1; }
+.pl-group p { margin-top: 0.4vw; font-size: max(14px, 1.05vw); color: var(--ink); opacity: .8; }
+.pl-group:first-child { padding-top: 0; }
 .goods-detail { background: #fff; border-radius: 4px; padding: 2vw; color: var(--ink); }
 .goods-detail .m-sec { margin-top: 0; }
 .goods-detail .m-sec:not(.on) { display: none; }
@@ -704,9 +731,8 @@ body.mats footer { display: none; }
 .where { display: inline-block; font-family: ui-monospace, Menlo, monospace; font-size: 12px; padding: 3px 9px; border-radius: 12px; margin: 2px 0 8px; }
 .where.pc { background: #e3efff; color: #0a5bd3; } .where.root { background: #ffe7e3; color: #c0392b; } .where.dev { background: #e1f6e8; color: #1a8a3e; }
 .kbd { display: inline-block; border: 1px solid #c9d2e0; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; font-size: 12px; font-family: ui-monospace, Menlo, monospace; background: #fff; }
-#m-app li, #m-app p { overflow-wrap: anywhere; min-width: 0; }
-@media (max-width: 600px) { #m-app h3 { font-size: 28px; overflow-wrap: anywhere; } }
 #m-app li, #m-app p, #m-otdel li, #m-otdel p { overflow-wrap: anywhere; min-width: 0; }
+@media (max-width: 600px) { #m-app h3 { font-size: 28px; overflow-wrap: anywhere; } }
 .tm-pr { margin-top: 4px; border: var(--rule); border-radius: 5px; background: #fff; }
 .tm-pr summary { cursor: pointer; list-style: none; padding: 12px 14px; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 15px; color: var(--blue); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .tm-pr summary::-webkit-details-marker { display: none; }
@@ -1015,7 +1041,7 @@ body.mats footer { display: none; }
     </aside>
     <div class="goods-right">
       <div class="goods-list" id="g-list">
-        <a class="good" href="#m-plugins"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/></svg></span><span class="gt"><b>5 плагинов для Claude Code</b><span>Дизайн без шаблонов, свежая документация и проверка безопасности</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <a class="good" href="#m-plugins"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/></svg></span><span class="gt"><b>25 плагинов для Claude Code</b><span>Бесплатные и проверенные: от Anthropic, Google и авторов с тысячами звёзд</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         <a class="good" href="#m-skills"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><span class="gt"><b>11 скиллов для Claude</b><span>Дизайн без шаблонов, анимации, картинки, тексты и аналитика в одном Claude</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         <a class="good" href="#m-check"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 4-4M8 16h8"/></svg></span><span class="gt"><b>Чек-лист: проверь свой сайт</b><span>16 пунктов, чтобы база клиентов не утекла</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         <a class="good" href="#m-install"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M12 15h5"/></svg></span><span class="gt"><b>Как установить плагины и скиллы</b><span>Две команды в Claude Code и пара минут</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
@@ -1067,16 +1093,17 @@ body.mats footer { display: none; }
     </section>
 
     <section class="m-sec" id="m-plugins">
-      <div class="sec-title"><h2>5 плагинов</h2><div class="mark" style="background-color:#fff"><b>02</b></div></div>
-      <div class="frame m-intro">Все из официального магазина Anthropic. Каждый закрывает свою слабость ИИ: шаблонный дизайн, спешку, выдумки, непроверенную работу и дыры в безопасности.</div>
+      <div class="sec-title"><h2>25 плагинов</h2><div class="mark" style="background-color:#fff"><b>02</b></div></div>
+      <div class="frame m-intro">Бесплатные плагины, с которыми Claude работает как целая команда. Брала только проверенные: официальные от Anthropic и компаний-партнёров, а остальные от Google и авторов с десятками тысяч звёзд на GitHub. Плагины с одной командой ставятся из официального магазина Anthropic, с двумя — сначала добавляете магазин автора. Подробнее в разделе «<a href="#m-install" style="color:var(--blue)">Как установить</a>».</div>
       <div class="m-grid" id="plugins"></div>
       <div class="frame note-box">
         <h3>Не ставьте всё подряд</h3>
         <p>Каждый плагин немного занимает память Claude в каждой сессии и тратит лимиты. Ставьте то, чем пользуетесь. Сколько занимает плагин, видно в терминале по команде <b>claude plugin details имя</b>, строка Always-on.</p>
         <ul>
-          <li><b>Сайты и интерфейсы:</b> frontend-design и Playwright</li>
-          <li><b>Логика и библиотеки:</b> Superpowers и Context7</li>
-          <li><b>Проект для реальных людей:</b> обязательно security-guidance</li>
+          <li><b>Для старта:</b> Claude Code Setup — он сам подскажет, что ещё нужно вашему проекту</li>
+          <li><b>Сайты и интерфейсы:</b> Frontend Design и Playwright</li>
+          <li><b>Логика и библиотеки:</b> Superpowers, Context7 и Ponytail</li>
+          <li><b>Проект для реальных людей:</b> обязательно Security Guidance</li>
         </ul>
       </div>
     </section>
@@ -1549,7 +1576,7 @@ Once done, bundle the site into a single self-contained file and publish it as a
         </div>
         <div class="frame item">
           <div class="label"><span>Скиллы</span><i>05</i></div>
-          <div class="in"><h3>Скиллы для дизайна</h3><p>Скиллы и плагины учат Claude делать сайты как от дизайнера, а не как типовой шаблон. Мои подборки и инструкция по установке:</p><p><a href="#m-skills" style="color:var(--blue);font-size:14px">11 скиллов для Claude</a><br><a href="#m-plugins" style="color:var(--blue);font-size:14px">5 плагинов для Claude Code</a><br><a href="#m-install" style="color:var(--blue);font-size:14px">Как установить плагины и скиллы</a></p></div>
+          <div class="in"><h3>Скиллы для дизайна</h3><p>Скиллы и плагины учат Claude делать сайты как от дизайнера, а не как типовой шаблон. Мои подборки и инструкция по установке:</p><p><a href="#m-skills" style="color:var(--blue);font-size:14px">11 скиллов для Claude</a><br><a href="#m-plugins" style="color:var(--blue);font-size:14px">25 плагинов для Claude Code</a><br><a href="#m-install" style="color:var(--blue);font-size:14px">Как установить плагины и скиллы</a></p></div>
         </div>
         <div class="frame item">
           <div class="label"><span>Промпты</span><i>06</i></div>
@@ -2318,7 +2345,6 @@ description: Утренняя планёрка — статус всех отд�
       </article>
 
     </section>
-
       </div>
     </div>
   </div>
@@ -2344,27 +2370,33 @@ description: Утренняя планёрка — статус всех отд�
 </footer>
 
 <script>
+const PLUGIN_GROUPS = [["Из рилса: шесть самых сильных", "Те, что показывала в видео."], ["Качество кода и безопасность", "Чтобы код был аккуратным, понятным и безопасным."], ["Проверка, знания и обучение", "Чтобы Claude меньше ошибался, а вы учились вместе с ним."], ["Подключение сервисов", "Нужен аккаунт в сервисе. Ставьте только то, чем пользуетесь."]];
 const PLUGINS = [
-  { name: "frontend-design", role: "Дизайн", title: "frontend-design",
-    what: "Плагин от Anthropic. Учит Claude делать выразительный интерфейс со своей типографикой, палитрой и анимациями вместо узнаваемого «нейросетевого» шаблона.",
-    try: "Сделай лендинг для кофейни. Выбери смелое направление дизайна, не шаблонное.",
-    note: "Включается сам, когда задача про интерфейс." },
-  { name: "superpowers", role: "План перед кодом", title: "Superpowers",
-    what: "Claude сначала обсуждает задачу и пишет план, потом делает. Ищет ошибки системно и проверяет работу, прежде чем сказать «готово».",
-    try: "Хочу добавить вход через Google. Сначала обсуди со мной план, потом делай.",
-    note: "Работает медленнее и аккуратнее. Для мелких правок можно выключить: /plugin → Installed → пробел." },
-  { name: "context7", role: "Свежая документация", title: "Context7",
-    what: "Подтягивает актуальную документацию библиотек прямо из источников. Claude реже придумывает несуществующие функции и устаревшие команды.",
-    try: "Сделай авторизацию на Next.js. Возьми актуальную документацию через context7.",
-    note: "Работает без регистрации." },
-  { name: "playwright", role: "Самопроверка", title: "Playwright",
-    what: "Даёт Claude браузер: он открывает страницы, нажимает кнопки, заполняет формы и делает скриншоты. Проверяет свою работу сам, а не пишет «должно работать».",
-    try: "Запусти проект, открой страницу записи, заполни форму тестовыми данными и пришли скриншот.",
-    note: "Нужен установленный Node.js." },
-  { name: "security-guidance", role: "Безопасность", title: "security-guidance",
-    what: "Плагин от Anthropic. Предупреждает об опасном коде во время правок, проверяет изменения и делает разбор перед сохранением. Ищет утёкшие ключи, пароли и типичные уязвимости.",
-    try: "Ничего вызывать не нужно: он работает сам, пока вы делаете проект.",
-    note: "Проверки тратят дополнительные лимиты." }
+  {"g": 0, "role": "План перед кодом", "title": "Superpowers", "cmds": ["/plugin install superpowers@claude-plugins-official"], "what": "Claude сначала обсуждает задачу и пишет план, потом тесты и только потом код. Ищет ошибки системно и проверяет работу, прежде чем сказать «готово». Больше 300 тысяч звёзд на GitHub.", "try": "Хочу добавить вход через Google. Сначала обсуди со мной план, потом делай.", "note": "Работает медленнее и аккуратнее. Для мелких правок можно выключить: /plugin → Installed → пробел.", "short": "Сначала план и тесты, потом код", "stars": "319k", "off": false},
+  {"g": 0, "role": "Меньше кода", "title": "Ponytail", "cmds": ["/plugin marketplace add DietrichGebert/ponytail", "/plugin install ponytail@ponytail"], "what": "Не даёт Claude переусложнять: убирает лишний код, файлы и абстракции. Ответы становятся короче, а токенов уходит меньше.", "try": "Сделай форму записи как можно проще, без лишних файлов.", "note": "Две команды отправляйте отдельными сообщениями. Нужен установленный Node.js.", "short": "Меньше лишнего кода и токенов", "stars": "186k", "off": false},
+  {"g": 0, "role": "Дизайн", "title": "Frontend Design", "cmds": ["/plugin install frontend-design@claude-plugins-official"], "what": "Плагин от Anthropic. Учит Claude делать выразительный интерфейс со своей типографикой, палитрой и анимациями вместо узнаваемого «нейросетевого» шаблона.", "try": "Сделай лендинг для кофейни. Выбери смелое направление дизайна, не шаблонное.", "note": "Включается сам, когда задача про интерфейс.", "short": "Дизайн без нейросетевого шаблона", "stars": "34k", "off": true},
+  {"g": 0, "role": "Проверка плана", "title": "Elephant-Goldfish", "cmds": ["/plugin marketplace add google/elephant-goldfish-model", "/plugin install egm@egm"], "what": "Плагин от Google. Claude пишет описание будущей функции, а несколько агентов с чистой памятью ищут в нём дыры до того, как написан код.", "try": "Хочу добавить оплату на сайт. Сначала опиши, как это будет работать, и отдай описание на проверку.", "note": "Каждая проверка тратит лимиты, используйте для крупных задач. После установки откройте новую сессию.", "short": "Агенты ищут дыры в плане до кода", "stars": "2k", "off": false},
+  {"g": 0, "role": "Маркетолог", "title": "Marketing Skills", "cmds": ["/plugin marketplace add coreyhaines31/marketingskills", "/plugin install marketing-skills@marketingskills"], "what": "Набор маркетинговых навыков: лендинги, рассылки, холодные письма, SEO, реклама и анализ конкурентов. Claude сам выбирает нужный под задачу.", "try": "Напиши цепочку из трёх писем для клиентов, которые оставили заявку и пропали.", "note": "", "short": "Лендинги, рассылки, холодные письма", "stars": "57k", "off": false},
+  {"g": 0, "role": "Настройка под проект", "title": "Claude Code Setup", "cmds": ["/plugin install claude-code-setup@claude-plugins-official"], "what": "Официальный плагин Anthropic. Изучает ваш проект и советует, какие хуки, скиллы, субагенты и MCP-серверы подключить именно вам.", "try": "Настрой Claude Code под этот проект: что стоит подключить?", "note": "Только анализирует и советует, сам ничего не устанавливает.", "short": "Подбирает настройки под ваш проект", "stars": "34k", "off": true},
+  {"g": 1, "role": "Проверка кода", "title": "Code Review", "cmds": ["/plugin install code-review@claude-plugins-official"], "what": "Плагин от Anthropic. Несколько агентов параллельно проверяют изменения и оставляют только те замечания, в которых уверены.", "try": "Проверь мои последние изменения перед публикацией.", "note": "Лучше всего работает с проектом на GitHub.", "short": "Проверка изменений перед публикацией", "stars": "34k", "off": true},
+  {"g": 1, "role": "Упрощение", "title": "Code Simplifier", "cmds": ["/plugin install code-simplifier@claude-plugins-official"], "what": "Плагин от Anthropic. Переписывает запутанный код понятнее и аккуратнее, не меняя того, что он делает.", "try": "Упрости код в этом файле, поведение не меняй.", "note": "", "short": "Делает запутанный код понятным", "stars": "34k", "off": true},
+  {"g": 1, "role": "Новая функция", "title": "Feature Dev", "cmds": ["/plugin install feature-dev@claude-plugins-official"], "what": "Плагин от Anthropic. Ведёт новую функцию от начала до конца: изучает проект, предлагает архитектуру, пишет код и проверяет его отдельными агентами.", "try": "/feature-dev добавь личный кабинет клиента", "note": "", "short": "Новая функция от плана до проверки", "stars": "34k", "off": true},
+  {"g": 1, "role": "Безопасность", "title": "Security Guidance", "cmds": ["/plugin install security-guidance@claude-plugins-official"], "what": "Плагин от Anthropic. Предупреждает об опасном коде во время правок, проверяет изменения и делает разбор перед сохранением. Ищет утёкшие ключи, пароли и типичные уязвимости.", "try": "Ничего вызывать не нужно: он работает сам, пока вы делаете проект.", "note": "Проверки тратят дополнительные лимиты.", "short": "Ищет уязвимости и утёкшие ключи", "stars": "34k", "off": true},
+  {"g": 1, "role": "Сохранение версий", "title": "Commit Commands", "cmds": ["/plugin install commit-commands@claude-plugins-official"], "what": "Плагин от Anthropic. Сохраняет изменения в Git и отправляет их на GitHub одной командой, а описание изменений пишет сам.", "try": "/commit-commands:commit", "note": "", "short": "Сохраняет версии одной командой", "stars": "34k", "off": true},
+  {"g": 1, "role": "Память проекта", "title": "CLAUDE.md Management", "cmds": ["/plugin install claude-md-management@claude-plugins-official"], "what": "Плагин от Anthropic. Следит за файлом CLAUDE.md, где хранятся правила проекта: находит устаревшее и дописывает то, что Claude узнал за сессию.", "try": "Проверь мой CLAUDE.md и обнови его по итогам этой сессии.", "note": "", "short": "Держит правила проекта в порядке", "stars": "34k", "off": true},
+  {"g": 2, "role": "Самопроверка", "title": "Playwright", "cmds": ["/plugin install playwright@claude-plugins-official"], "what": "Даёт Claude браузер: он открывает страницы, нажимает кнопки, заполняет формы и делает скриншоты. Проверяет свою работу сам, а не пишет «должно работать».", "try": "Запусти проект, открой страницу записи, заполни форму тестовыми данными и пришли скриншот.", "note": "Нужен установленный Node.js.", "short": "Claude сам проверяет сайт в браузере", "stars": "36k", "off": false},
+  {"g": 2, "role": "Свежая документация", "title": "Context7", "cmds": ["/plugin install context7@claude-plugins-official"], "what": "Подтягивает актуальную документацию библиотек прямо из источников. Claude реже придумывает несуществующие функции и устаревшие команды.", "try": "Сделай авторизацию на Next.js. Возьми актуальную документацию через context7.", "note": "Работает без регистрации.", "short": "Свежая документация библиотек", "stars": "64k", "off": false},
+  {"g": 2, "role": "Свои запреты", "title": "Hookify", "cmds": ["/plugin install hookify@claude-plugins-official"], "what": "Плагин от Anthropic. Превращает ваши правила в автоматические проверки: например, не давать Claude удалять файлы или трогать важную папку.", "try": "/hookify не давай удалять файлы без моего подтверждения", "note": "", "short": "Ваши запреты для Claude", "stars": "34k", "off": true},
+  {"g": 2, "role": "Режим обучения", "title": "Learning Output Style", "cmds": ["/plugin install learning-output-style@claude-plugins-official"], "what": "Плагин от Anthropic. Claude не делает всё сам, а в ключевых местах просит вас написать кусочек кода и объясняет свои решения. Для тех, кто хочет научиться, а не только получить результат.", "try": "Объясни, как устроена эта страница, и дай мне написать часть кода самой.", "note": "Работает сразу после установки. Когда не нужен, выключите в /plugin.", "short": "Claude учит вас, а не делает всё сам", "stars": "34k", "off": true},
+  {"g": 2, "role": "Подсказки по ошибкам", "title": "TypeScript LSP", "cmds": ["/plugin install typescript-lsp@claude-plugins-official"], "what": "Плагин от Anthropic. Claude сразу видит ошибки в коде на TypeScript и JavaScript, как в редакторе, и исправляет их до запуска.", "try": "Проверь проект на ошибки типов и исправь их.", "note": "Для проектов на TypeScript и JavaScript.", "short": "Видит ошибки в коде сразу", "stars": "34k", "off": true},
+  {"g": 2, "role": "До результата", "title": "Ralph Loop", "cmds": ["/plugin install ralph-loop@claude-plugins-official"], "what": "Плагин от Anthropic. Claude работает над задачей по кругу, видит свои прошлые попытки и не останавливается, пока не доведёт дело до конца.", "try": "Почини все падающие тесты и не останавливайся, пока они не пройдут. Не больше 10 кругов.", "note": "Всегда ограничивайте число кругов, иначе цикл быстро съест лимиты.", "short": "Работает, пока не доведёт до конца", "stars": "34k", "off": true},
+  {"g": 3, "role": "GitHub", "title": "GitHub", "cmds": ["/plugin install github@claude-plugins-official"], "what": "Официальный плагин GitHub. Репозитории, задачи, запросы на изменения и поиск по коду прямо из Claude Code.", "try": "Создай задачу в моём репозитории: на мобильном не работает кнопка записи.", "note": "Понадобится токен доступа GitHub.", "short": "Репозитории и задачи из Claude Code", "stars": "34k", "off": true},
+  {"g": 3, "role": "База данных", "title": "Supabase", "cmds": ["/plugin install supabase@claude-plugins-official"], "what": "Официальный плагин Supabase. Claude сам создаёт таблицы, настраивает вход пользователей, хранилище файлов и правила доступа.", "try": "Сделай таблицу заявок и закрой её от посторонних.", "note": "Нужен аккаунт Supabase.", "short": "База данных и вход пользователей", "stars": "34k", "off": true},
+  {"g": 3, "role": "Публикация сайта", "title": "Vercel", "cmds": ["/plugin install vercel@claude-plugins-official"], "what": "Официальный плагин Vercel. Публикует сайт и следит за ним: деплой, логи, домены.", "try": "Опубликуй этот сайт на Vercel и подключи мой домен.", "note": "Нужны аккаунт Vercel, Node.js 18 или новее и Bun.", "short": "Публикация сайта и домены", "stars": "34k", "off": true},
+  {"g": 3, "role": "Макеты", "title": "Figma", "cmds": ["/plugin install figma@claude-plugins-official"], "what": "Официальный плагин Figma. Читает макеты: компоненты, цвета, шрифты — и переводит их в код.", "try": "Сверстай этот экран по моему макету в Figma: (ссылка на макет).", "note": "Нужен аккаунт Figma.", "short": "Код по макетам из Figma", "stars": "34k", "off": true},
+  {"g": 3, "role": "Оплата", "title": "Stripe", "cmds": ["/plugin install stripe@claude-plugins-official"], "what": "Официальный плагин Stripe. Помогает правильно подключить приём оплаты и подписки.", "try": "Подключи оплату подписки через Stripe в тестовом режиме.", "note": "Stripe работает не во всех странах, для российских компаний не подходит.", "short": "Приём оплаты и подписки", "stars": "34k", "off": true},
+  {"g": 3, "role": "Заметки и базы", "title": "Notion", "cmds": ["/plugin install notion@claude-plugins-official"], "what": "Официальный плагин Notion. Ищет страницы, создаёт документы и ведёт базы данных в вашем Notion.", "try": "Собери в Notion базу идей для контента из этого списка.", "note": "Нужен аккаунт Notion.", "short": "Страницы и базы в Notion", "stars": "34k", "off": true},
+  {"g": 3, "role": "GitLab", "title": "GitLab", "cmds": ["/plugin install gitlab@claude-plugins-official"], "what": "Официальный плагин GitLab для тех, кто хранит код там: запросы на изменения, сборки и задачи.", "try": "Покажи, почему упала последняя сборка.", "note": "Понадобится токен доступа GitLab.", "short": "Код и сборки в GitLab", "stars": "34k", "off": true}
 ];
 const SKILLS = [
   { role: "Редактор", title: "Humanizer", market: "blader/humanizer", install: "humanizer@humanizer",
@@ -2581,16 +2613,18 @@ function fitSplit() {
 fitSplit(); document.fonts && document.fonts.ready.then(fitSplit); addEventListener("resize", fitSplit);
 
 /* materials render */
-document.getElementById("plugins").innerHTML = PLUGINS.map((p, i) => `
-  <article class="frame item">
-    <div class="label"><span>${p.role}</span><i>0${i + 1}</i></div>
+document.getElementById("plugins").innerHTML = `
+  <div class="pl-tools"><button class="copy pl-all" data-p="pl-names">Скопировать все названия</button><p>★ — звёзды на GitHub. У плагинов из официального магазина Anthropic указаны звёзды самого магазина.</p><pre id="pl-names" hidden>${PLUGINS.map(p => p.title).join("\n")}</pre></div>` + PLUGIN_GROUPS.map((gr, gi) => `
+  <div class="pl-group"><h4>${gr[0]}</h4><p>${gr[1]}</p></div>` + PLUGINS.map((p, i) => [p, i]).filter(([p]) => p.g === gi).map(([p, i]) => `
+  <details class="frame pl-acc">
+    <summary><span class="pl-n">${String(i + 1).padStart(2, "0")}</span><span class="pl-t"><b>${p.title}</b><span>${p.short}</span></span><span class="pl-st">★ ${p.stars}<small>${p.off ? "Anthropic" : "GitHub"}</small></span><svg class="pl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg></summary>
     <div class="in">
-      <h3>${p.title}</h3>
+      <div class="pl-role">${p.role}</div>
       <p>${p.what}</p>
-      ${cmd(`/plugin install ${p.name}@claude-plugins-official`)}
-      <dl><div><dt>Попробуйте</dt><dd>«${esc(p.try)}»</dd></div><div><dt>Важно</dt><dd>${esc(p.note)}</dd></div></dl>
+      ${p.cmds.map(cmd).join("")}
+      <dl><div><dt>Попробуйте</dt><dd>«${esc(p.try)}»</dd></div>${p.note ? `<div><dt>Важно</dt><dd>${esc(p.note)}</dd></div>` : ""}</dl>
     </div>
-  </article>`).join("");
+  </details>`).join("")).join("");
 document.getElementById("skills").innerHTML = SKILLS.map((s, i) => `
   <article class="frame item">
     <div class="label"><span>${s.role}</span><i>${String(i + 1).padStart(2, "0")}</i></div>
@@ -2632,7 +2666,7 @@ boxes.forEach(b => b.addEventListener("change", score)); score();
 /* views */
 const home = document.getElementById("home"), mats = document.getElementById("materials-view");
 const DETAIL = {
-  "m-plugins": { t: "5 плагинов для Claude Code", d: "Дизайн без шаблонов, свежая документация и проверка безопасности" },
+  "m-plugins": { t: "25 плагинов для Claude Code", d: "Бесплатные и проверенные: от Anthropic, Google и авторов с тысячами звёзд" },
   "m-skills": { t: "11 скиллов для Claude", d: "Дизайн без шаблонов, анимации, картинки, тексты и аналитика в одном Claude" },
   "m-check": { t: "Чек-лист: проверь свой сайт", d: "16 пунктов, чтобы база клиентов не утекла" },
   "m-install": { t: "Как установить плагины и скиллы", d: "Две команды в Claude Code и пара минут" },
@@ -2720,7 +2754,7 @@ addEventListener("hashchange", fitHero);
 const GLUED = [];
 (function typo() {
   const SHORT = /(?<=^|[\s(«"„—-])([А-ЯЁа-яёA-Za-z0-9]{1,3})[ \t\n]+(?=\S)/g;
-  const BLOCKS = "p, h1, h2, h3, h4, li, dd, dt, legend, small, .claim span, .tag, .note-box p, .m-intro, label b, label span, .cap, .of, a.btn, .prod li b, .prod li span, .gt b, .gt > span, .g-sub, .qa-q span";
+  const BLOCKS = "p, h1, h2, h3, h4, li, dd, dt, legend, small, .claim span, .tag, .note-box p, .m-intro, label b, label span, .cap, .of, a.btn, .prod li b, .prod li span, .gt b, .gt > span, .g-sub, .qa-q span, .pl-t > span, .pl-group h4, .pl-role";
   const walk = el => {
     const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
